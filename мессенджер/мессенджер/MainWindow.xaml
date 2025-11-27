@@ -1,0 +1,331 @@
+﻿<Window x:Class="ChatClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🔥 MLG MESSENGER 9000 🔥" Height="700" Width="1200" 
+        WindowStartupLocation="CenterScreen" 
+        Background="Black">
+
+    <Window.Resources>
+        <!-- MLG GRADIENT BRUSHES -->
+        <LinearGradientBrush x:Key="MLGPurpleGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#8A2BE2" Offset="0"/>
+            <GradientStop Color="#FF00FF" Offset="0.5"/>
+            <GradientStop Color="#00FFFF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="MLGBlueGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0000FF" Offset="0"/>
+            <GradientStop Color="#00FFFF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="MLGRedGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF0000" Offset="0"/>
+            <GradientStop Color="#FF00FF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- GLOW EFFECT -->
+        <DropShadowEffect x:Key="GlowEffect" Color="#FF00FF" ShadowDepth="0" BlurRadius="15"/>
+
+        <!-- TEXTBOX STYLE -->
+        <Style x:Key="MLGTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#1a1a1a"/>
+            <Setter Property="Foreground" Value="#00FFFF"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#8A2BE2"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="CaretBrush" Value="#FF00FF"/>
+        </Style>
+
+        <!-- BUTTON STYLE -->
+        <Style x:Key="MLGButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource MLGPurpleGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#00FFFF"/>
+            <Setter Property="Padding" Value="15,5"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#FF00FF" ShadowDepth="0" BlurRadius="10"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource MLGRedGradient}"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- ANIMATED BACKGROUND -->
+        <Border>
+            <Border.Background>
+                <VisualBrush TileMode="Tile" Viewport="0,0,100,100" ViewportUnits="Absolute">
+                    <VisualBrush.Visual>
+                        <Canvas Width="100" Height="100" Background="Black">
+                            <Line X1="0" Y1="0" X2="100" Y2="100" Stroke="#FF00FF" StrokeThickness="0.5" Opacity="0.3"/>
+                            <Line X1="100" Y1="0" X2="0" Y2="100" Stroke="#00FFFF" StrokeThickness="0.5" Opacity="0.3"/>
+                        </Canvas>
+                    </VisualBrush.Visual>
+                </VisualBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- MAIN LAYOUT -->
+        <Grid Margin="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT PANEL - CHATS -->
+            <Border Grid.Column="0" CornerRadius="15" 
+                    BorderThickness="2" BorderBrush="{StaticResource MLGPurpleGradient}"
+                    Background="#0a0a0a">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- CHATS HEADER -->
+                    <Border Grid.Row="0" CornerRadius="13,13,0,0" Padding="15,10"
+                            Background="{StaticResource MLGPurpleGradient}">
+                        <TextBlock Text="💬 MLG CHATS" Foreground="White" 
+                                   FontWeight="Black" FontSize="14" 
+                                   HorizontalAlignment="Center"
+                                   Effect="{StaticResource GlowEffect}"/>
+                    </Border>
+
+                    <!-- CHATS LIST -->
+                    <ListBox x:Name="lbChats" Grid.Row="1" 
+                             Background="Transparent" BorderThickness="0"
+                             Foreground="White" FontSize="11"
+                             SelectionChanged="lbChats_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="5,2" CornerRadius="10" 
+                                        BorderThickness="1" BorderBrush="#333"
+                                        Background="#1a1a1a">
+                                    <Grid Margin="10,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- ONLINE INDICATOR -->
+                                        <Ellipse Grid.Column="0" Width="12" Height="12" 
+                                                 Margin="0,0,8,0" VerticalAlignment="Center"
+                                                 Fill="#00FF00">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#00FF00" BlurRadius="10"/>
+                                            </Ellipse.Effect>
+                                        </Ellipse>
+
+                                        <!-- USER INFO -->
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Username}" 
+                                                       Foreground="#00FFFF"
+                                                       FontWeight="Bold" FontSize="11"/>
+                                            <TextBlock Text="{Binding LastMessage}" 
+                                                       Foreground="#888" FontSize="9" 
+                                                       TextTrimming="CharacterEllipsis"
+                                                       MaxHeight="15"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- CENTER PANEL - CURRENT CHAT -->
+            <Border Grid.Column="1" Margin="10,0" CornerRadius="15"
+                    BorderThickness="2" BorderBrush="{StaticResource MLGBlueGradient}"
+                    Background="#0a0a0a">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- CURRENT CHAT HEADER -->
+                    <Border Grid.Row="0" CornerRadius="13,13,0,0" Padding="15,12"
+                            Background="{StaticResource MLGBlueGradient}">
+                        <TextBlock x:Name="txtCurrentChat" Text="🎮 SELECT A CHAT TO BEGIN" 
+                                   Foreground="White" FontWeight="Black" FontSize="14"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- CHAT MESSAGES AREA -->
+                    <Border Grid.Row="1" Margin="10" CornerRadius="10"
+                            Background="#111111">
+                        <ScrollViewer x:Name="svChat" VerticalScrollBarVisibility="Auto" 
+                                      Background="Transparent" Padding="5">
+                            <ItemsControl x:Name="icMessages">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="5,3" CornerRadius="10" 
+                                                HorizontalAlignment="{Binding Alignment}"
+                                                Background="{Binding BackgroundColor}">
+                                            <StackPanel Margin="10,8" MaxWidth="400">
+                                                <TextBlock Text="{Binding Sender}" 
+                                                           Foreground="{Binding SenderColor}"
+                                                           FontWeight="Bold" FontSize="10"/>
+                                                <TextBlock Text="{Binding Message}" 
+                                                           Foreground="White" FontSize="11" 
+                                                           TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding Time}" 
+                                                           Foreground="#888" FontSize="8" 
+                                                           HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- MESSAGE INPUT -->
+                    <Grid Grid.Row="2" Margin="15,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="txtMessage" Grid.Column="0" 
+                                 Style="{StaticResource MLGTextBoxStyle}"
+                                 Height="40" VerticalContentAlignment="Center"
+                                 KeyDown="txtMessage_KeyDown" IsEnabled="False"
+                                 Text="Type your MLG message..." 
+                                 FontStyle="Italic"
+                                 GotFocus="txtMessage_GotFocus" LostFocus="txtMessage_LostFocus"/>
+
+                        <Button x:Name="btnSend" Grid.Column="1" Content="🚀 SEND" 
+                                Style="{StaticResource MLGButtonStyle}" Height="40" 
+                                Margin="10,0,0,0" Click="btnSend_Click" IsEnabled="False"/>
+                    </Grid>
+
+                    <!-- STATUS BAR -->
+                    <Border Grid.Row="3" CornerRadius="0,0,13,13" 
+                            BorderThickness="1,0,1,1" BorderBrush="#333" Padding="15,8"
+                            Background="#1a1a1a">
+                        <Grid>
+                            <TextBlock x:Name="txtStatus" Text="🔴 OFFLINE - CONNECT TO BEGIN" 
+                                       Foreground="#FF4444" FontWeight="Bold" FontSize="10"/>
+
+                            <!-- CONNECTION ANIMATION -->
+                            <Border x:Name="connIndicator" Width="8" Height="8" 
+                                    Background="#FF4444" CornerRadius="4" 
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#FF4444" BlurRadius="10"/>
+                                </Border.Effect>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT PANEL - USERS & CONNECT -->
+            <Border Grid.Column="2" CornerRadius="15"
+                    BorderThickness="2" BorderBrush="{StaticResource MLGRedGradient}"
+                    Background="#0a0a0a">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- USERS HEADER -->
+                    <Border Grid.Row="0" CornerRadius="13,13,0,0" Padding="15,10"
+                            Background="{StaticResource MLGRedGradient}">
+                        <TextBlock Text="👥 MLG USERS" Foreground="White" 
+                                   FontWeight="Black" FontSize="14" 
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- USERS LIST -->
+                    <ListBox x:Name="lbUsers" Grid.Row="1" 
+                             Background="Transparent" BorderThickness="0"
+                             Foreground="White" FontSize="11"
+                             SelectionChanged="lbUsers_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="5,2" CornerRadius="8"
+                                        BorderThickness="1" BorderBrush="#333"
+                                        Background="#1a1a1a">
+                                    <StackPanel Orientation="Horizontal" Margin="10,6">
+                                        <Ellipse Width="8" Height="8" Fill="#00FF00" 
+                                                 Margin="0,0,8,0" VerticalAlignment="Center">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#00FF00" BlurRadius="8"/>
+                                            </Ellipse.Effect>
+                                        </Ellipse>
+                                        <TextBlock Text="{Binding}" Foreground="#00FFFF" 
+                                                   FontWeight="Bold" FontSize="11" 
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <!-- CONNECTION PANEL -->
+                    <Border Grid.Row="2" CornerRadius="0,0,13,13" 
+                            BorderThickness="1,0,1,1" BorderBrush="#333" Padding="15"
+                            Background="#1a1a1a">
+                        <StackPanel>
+                            <TextBox x:Name="txtUsername" Style="{StaticResource MLGTextBoxStyle}" 
+                                     Height="35" Margin="0,0,0,8" 
+                                     Text="MLG_User" FontWeight="Bold"/>
+
+                            <TextBox x:Name="txtServerIP" Style="{StaticResource MLGTextBoxStyle}" 
+                                     Height="35" Margin="0,0,0,8" 
+                                     Text="127.0.0.1"/>
+
+                            <TextBox x:Name="txtServerPort" Style="{StaticResource MLGTextBoxStyle}" 
+                                     Height="35" Margin="0,0,0,12" 
+                                     Text="8888"/>
+
+                            <Button x:Name="btnConnect" Content="🎯 CONNECT" 
+                                    Style="{StaticResource MLGButtonStyle}" Height="40" 
+                                    Click="btnConnect_Click" FontSize="13"/>
+
+                            <!-- MLG SOUND TOGGLE -->
+                            <CheckBox x:Name="cbSounds" Content="🔊 MLG SOUNDS" 
+                                      Foreground="#00FFFF" FontWeight="Bold" FontSize="10"
+                                      Margin="0,8,0,0" IsChecked="True"
+                                      Checked="cbSounds_Checked" Unchecked="cbSounds_Unchecked"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- MLG NOTIFICATION -->
+        <Border x:Name="mlgNotification" Background="{StaticResource MLGPurpleGradient}" 
+                CornerRadius="10" Padding="20,15" HorizontalAlignment="Center" 
+                VerticalAlignment="Top" Margin="0,20,0,0" Opacity="0"
+                RenderTransformOrigin="0.5,0.5">
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="notificationScale" ScaleX="0.5" ScaleY="0.5"/>
+            </Border.RenderTransform>
+            <Border.Effect>
+                <DropShadowEffect Color="#FF00FF" BlurRadius="20"/>
+            </Border.Effect>
+            <TextBlock x:Name="notificationText" Text="🔥 WELCOME TO MLG MESSENGER! 🔥" 
+                       Foreground="White" FontWeight="Black" FontSize="16" 
+                       TextAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>
